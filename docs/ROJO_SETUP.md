@@ -51,3 +51,13 @@ The generated place file is a local build artifact and should not be committed u
 - [ ] Make a harmless source edit and confirm it synchronizes into Studio.
 - [ ] Stop the Rojo server and confirm Studio reports disconnection.
 - [ ] Record the Studio version, Rojo version, test date, and observed results before calling setup verified.
+
+## One-command local verification (Windows PowerShell)
+
+After installing Rokit and ensuring it is available on PATH, open PowerShell at the repository root and run:
+
+```powershell
+.\scripts\verify_rojo.ps1
+```
+
+The script installs the repository-pinned tools, checks that Rojo is version 7.7.1, builds the project to a temporary file, and removes that file after a successful build. It does not open Roblox Studio, connect the Rojo plugin, or publish a place. Those checks must still be completed manually using the Studio steps above.
