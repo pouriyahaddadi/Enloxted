@@ -21,9 +21,23 @@ try {
         throw "rokit install failed with exit code $LASTEXITCODE."
     }
 
-    $versionOutput = (& rojo --version | Out-String).Trim()
+    # Rokit may install the executable in its bin directory without adding
+    # that directory to the current shell's PATH. Resolve it explicitly.
+    $rojoCommand = Get-Command rojo -ErrorAction SilentlyContinue
+    if ($rojoCommand) {
+        $rojoExe = $rojoCommand.Source
+    }
+    else {
+        $rojoExe = Join-Path $env:USERPROFILE ".rokit\bin\rojo.exe"
+    }
+
+    if (-not (Test-Path $rojoExe)) {
+        throw "Rojo executable was not found. Expected it on PATH or at $rojoExe."
+    }
+
+    $versionOutput = (& $rojoExe --version | Out-String).Trim()
     if ($LASTEXITCODE -ne 0) {
-        throw "Could not run Rojo. Check the Rokit installation."
+        throw "Could not run Rojo at $rojoExe. Check the Rokit installation."
     }
     Write-Host "Detected Rojo: $versionOutput"
 
@@ -34,7 +48,7 @@ try {
     $outputFile = Join-Path ([System.IO.Path]::GetTempPath()) ("Enloxted-verify-" + [guid]::NewGuid().ToString("N") + ".rbxlx")
     try {
         Write-Host "Building the Rojo project..."
-        & rojo build default.project.json -o $outputFile
+        & $rojoExe build default.project.json -o $outputFile
         if ($LASTEXITCODE -ne 0) {
             throw "Rojo build failed with exit code $LASTEXITCODE."
         }
