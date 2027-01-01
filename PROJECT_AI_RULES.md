@@ -11,7 +11,7 @@
 | Project owner / decision authority | Repository owner |
 | Status | Proposed, awaiting owner confirmation |
 | Revision | 0.1 |
-| Canonical scenario document | To be created after baseline confirmation |
+| Canonical scenario document | [docs/GAME_SCENARIO.md](docs/GAME_SCENARIO.md) — proposed draft |
 
 ## 1. Vision and purpose
 
@@ -122,11 +122,24 @@ These are proposed product safeguards and must be reviewed as part of the moneti
 
 - Roblox is the confirmed target platform.
 - Roblox Studio is the intended authoring environment.
-- Rojo is available in the owner's local setup, but the final project architecture and versioned toolchain are not yet approved.
-- No production code, game systems, assets, or deployment pipeline are approved by this draft.
-- Stack, networking architecture, persistence, anti-cheat, testing, moderation, and release processes remain TBD.
+- Roblox Studio is the intended authoring environment.
+- Rojo 7.7.1 is the version previously reported in the owner's local setup. The initial project scaffold uses Rojo configuration, but local build and Studio synchronization still require verification.
+- The current scaffold and setup instructions are documented in [docs/ROJO_SETUP.md](docs/ROJO_SETUP.md) and [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md).
+- The client/server architecture in [docs/TECHNICAL_ARCHITECTURE.md](docs/TECHNICAL_ARCHITECTURE.md) remains a proposal pending owner confirmation.
+- No production gameplay code, game systems, assets, or deployment pipeline are approved by this draft.
+- Networking details, persistence, anti-cheat, testing, moderation, and release processes remain TBD.
 
-## 9. Project decision-recording rule
+## 9. Canonical project documents and decision-recording rule
+
+The following documents are part of the current project record. Their status must remain explicit:
+
+- [Game scenario](docs/GAME_SCENARIO.md) — proposed creative draft.
+- [Game design document](docs/GAME_DESIGN_DOCUMENT.md) — initial design draft.
+- [Technical architecture](docs/TECHNICAL_ARCHITECTURE.md) — initial architecture proposal.
+- [Rojo setup](docs/ROJO_SETUP.md) — minimal source synchronization scaffold and local verification steps.
+- [Implementation status](docs/IMPLEMENTATION_STATUS.md) — current repository and verification status.
+
+
 
 1. Every material decision explicitly agreed with the owner must be recorded in the appropriate canonical project document.
 2. Record the decision, status, date, rationale, and affected requirements. Keep proposals separate from confirmed decisions.
