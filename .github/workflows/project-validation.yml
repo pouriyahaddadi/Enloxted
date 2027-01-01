@@ -1,0 +1,58 @@
+name: Enloxted project validation
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: project-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-project-scaffold:
+    name: Validate project scaffold
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate Rojo project JSON and mapped source folders
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          config_path = Path("default.project.json")
+          config = json.loads(config_path.read_text(encoding="utf-8"))
+          assert config["name"] == "Enloxted", "Unexpected Rojo project name"
+          tree = config["tree"]
+          expected = {
+              "ReplicatedStorage": "src/ReplicatedStorage/Shared",
+              "ServerScriptService": "src/ServerScriptService/Server",
+              "StarterPlayer": "src/StarterPlayer/StarterPlayerScripts/Client",
+          }
+          actual = {
+              "ReplicatedStorage": tree["ReplicatedStorage"]["Shared"]["$path"],
+              "ServerScriptService": tree["ServerScriptService"]["Server"]["$path"],
+              "StarterPlayer": tree["StarterPlayer"]["StarterPlayerScripts"]["Client"]["$path"],
+          }
+          assert actual == expected, f"Unexpected Rojo mapping: {actual}"
+          for source_path in expected.values():
+              path = Path(source_path)
+              assert path.is_dir(), f"Missing mapped source directory: {path}"
+              assert any(path.iterdir()), f"Mapped source directory is empty: {path}"
+          print("Rojo project JSON and all mapped source folders are valid.")
+          PY
+
+      - name: Verify pinned Rojo toolchain declaration
+        run: |
+          grep -F 'rojo = "rojo-rbx/rojo@7.7.1"' rokit.toml
