@@ -1,0 +1,13 @@
+# Optional CODEOWNERS pattern examples
+
+The active `.github/CODEOWNERS` file currently assigns `@behnamdv` as the default owner for all repository files.
+
+Use these examples only when additional path-specific owners have been explicitly assigned and their repository access has been verified. More specific patterns can supplement the default rule.
+
+```text
+# /docs/             @DOCUMENTATION_OWNER
+# /.github/          @REPOSITORY_MAINTAINER
+# /scripts/          @ENGINEERING_OWNER
+```
+
+Do not uncomment placeholder handles or add unverified owners.
