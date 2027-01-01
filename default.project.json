@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/rojo-rbx/rojo/master/ rojo.schema.json",
+  "$schema": "https://raw.githubusercontent.com/rojo-rbx/rojo/master/rojo.schema.json",
   "name": "Enloxted",
   "tree": {
     "$className": "DataModel",
