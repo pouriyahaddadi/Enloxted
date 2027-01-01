@@ -1,0 +1,2 @@
+-- Enloxted client bootstrap.
+-- Client presentation and input systems will be added after the project baseline is confirmed.
