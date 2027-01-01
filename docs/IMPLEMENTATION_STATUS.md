@@ -11,6 +11,7 @@
 | `docs/GAME_DESIGN_DOCUMENT.md` | Initial design draft | Product loop, squads, progression, and open design values. |
 | `docs/TECHNICAL_ARCHITECTURE.md` | Initial architecture proposal | Roblox client/server boundaries and suggested service structure. |
 | `docs/ROJO_SETUP.md` | Added | Local setup and verification instructions, including the pinned Rokit toolchain. |
+| `docs/TEST_PLAN.md` | Added | Separates CI, local build, Studio sync, runtime smoke tests, future gameplay tests, and release gates. |
 | `README.md` | Updated | Replaced the generic template description with Enloxted project information. |
 | `rokit.toml` | Added | Pins the project Rojo CLI to 7.7.1. |
 | `.github/workflows/project-validation.yml` | Added | Validates project JSON, mapped folders, and the pinned toolchain declaration. |
@@ -24,6 +25,7 @@
 - [x] Add GitHub Actions validation for the project scaffold.
 - [x] Documentation and scaffold validation workflows passed on commit `dd73f4b`.
 - [ ] Re-run CI against the latest branch head after the subsequent README and ignore-file updates.
+- [x] Add a documented test plan and release gate checklist.
 - [ ] Verify the project with the local Rojo CLI.
 - [ ] Verify live synchronization in Roblox Studio.
 - [ ] Confirm the project baseline and proposed architecture with the owner.
