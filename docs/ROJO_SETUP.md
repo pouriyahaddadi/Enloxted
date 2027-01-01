@@ -5,7 +5,9 @@
 ## Prerequisites
 
 - Roblox Studio installed.
-- Rojo CLI installed locally. The owner's previously reported local version is 7.7.1; verify with `rojo --version`.
+- Rokit installed locally.
+- Run `rokit install` in the repository root to install the pinned Rojo 7.7.1 toolchain from `rokit.toml`.
+- Verify the CLI with `rojo --version`.
 - The Rojo Studio plugin installed and enabled.
 
 ## Start the project
