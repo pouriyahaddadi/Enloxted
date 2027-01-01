@@ -12,6 +12,7 @@
 - [Technical architecture](docs/TECHNICAL_ARCHITECTURE.md) — proposed Roblox client/server structure.
 - [Implementation status](docs/IMPLEMENTATION_STATUS.md) — what exists and what remains unverified.
 - [Rojo setup](docs/ROJO_SETUP.md) — local development and Studio synchronization instructions.
+- [Test plan](docs/TEST_PLAN.md) — repository, local build, Studio smoke-test, and release gates.
 
 ## Development setup
 
