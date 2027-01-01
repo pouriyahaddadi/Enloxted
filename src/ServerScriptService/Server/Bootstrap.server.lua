@@ -1,0 +1,2 @@
+-- Enloxted server bootstrap.
+-- Gameplay services will be added only after the project baseline is confirmed.
